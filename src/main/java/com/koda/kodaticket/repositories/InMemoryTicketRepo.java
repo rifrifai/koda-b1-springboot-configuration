@@ -20,7 +20,7 @@ import jakarta.annotation.PreDestroy;
 public class InMemoryTicketRepo implements TicketRepository {
     private static final Logger log = LoggerFactory.getLogger(InMemoryTicketRepo.class);
 
-    private final ConcurrentMap<Long, Ticket> tickets = new ConcurrentHashMap(
+    private final ConcurrentMap<Long, Ticket> tickets = new ConcurrentHashMap<>(
             Map.of(
                 1L, new Ticket(1L, "Lengserkan Pascabowo", new BigDecimal("100000"), 3)
             ));
@@ -43,6 +43,11 @@ public class InMemoryTicketRepo implements TicketRepository {
     @Override
     public boolean insertIfAbsent(Ticket ticket) {
         return tickets.putIfAbsent(ticket.id(), ticket) == null;
+    }
+
+    @Override
+    public Optional<Ticket> findById(long id) {
+        return Optional.ofNullable(tickets.get(id));
     }
 
 }

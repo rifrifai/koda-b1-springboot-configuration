@@ -1,0 +1,29 @@
+@host = http://localhost:9099
+
+# ======== management.endpoints.web.exposure.include ==========
+### health
+GET {{host}}/actuator/health
+### metrics
+GET {{host}}/actuator/metrics
+### info
+GET {{host}}/actuator/info
+### prometheus
+GET {{host}}/actuator/prometheus
+
+# ======== TICKETS =========
+### get tickets
+GET {{host}}/api/v1/tickets
+
+### get ticket
+GET {{host}}/api/v1/tickets/3
+
+### post ticket
+POST {{host}}/api/v1/tickets
+Content-Type: application/json
+
+{
+    "id": 3,
+    "eventName": "Debry Classico",
+    "price": "400000",
+    "stock": 20
+}
