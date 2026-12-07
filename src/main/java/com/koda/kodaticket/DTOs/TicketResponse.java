@@ -6,11 +6,11 @@ import com.koda.kodaticket.entities.Ticket;
 
 public record TicketResponse (
     long id,
-    String eventName,
+    String name,
     BigDecimal price,
     boolean available
 ){
     public static TicketResponse from(Ticket ticket){
-        return  new TicketResponse(ticket.id(), ticket.eventName(), ticket.price(), ticket.Stock() > 0);
+        return  new TicketResponse(ticket.id(), ticket.name(), ticket.price(), ticket.Stock() > 0);
     }
 }

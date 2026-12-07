@@ -1,6 +1,6 @@
 @host = http://localhost:9099
 
-# ======== management.endpoints.web.exposure.include ==========
+# ====== management.endpoints.web.exposure.include ======
 ### health
 GET {{host}}/actuator/health
 ### metrics
@@ -11,10 +11,10 @@ GET {{host}}/actuator/info
 GET {{host}}/actuator/prometheus
 
 # ======== TICKETS =========
-### get tickets
-GET {{host}}/api/v1/tickets
+### find tickets with pagination
+GET {{host}}/api/v1/tickets?size=50
 
-### get ticket
+### find ticket
 GET {{host}}/api/v1/tickets/3
 
 ### post ticket
@@ -22,8 +22,20 @@ POST {{host}}/api/v1/tickets
 Content-Type: application/json
 
 {
-    "id": 3,
-    "eventName": "Debry Classico",
+    "name": "Debry Classico",
     "price": "400000",
     "stock": 20
 }
+
+### put ticket
+PUT {{host}}/api/v1/tickets/1
+Content-Type: application/json
+
+{
+    "name": "TEST 2",
+    "price": 5000,
+    "stock": 99
+}
+
+### delete ticket
+DELETE {{host}}/api/v1/tickets/5

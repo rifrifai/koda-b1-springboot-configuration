@@ -12,7 +12,7 @@ public record Ticket (
     @Positive (message = "Ticket ID must be greater than 0")
     long id,
     @NotBlank (message = "Event name required")
-    String eventName,
+    String name,
     @NotNull (message = "Price required")
     @DecimalMin (value = "0.0", inclusive = false, message = "Price <= 0")
     BigDecimal price,
