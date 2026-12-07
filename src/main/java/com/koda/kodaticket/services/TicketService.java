@@ -6,9 +6,11 @@ import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
-import com.koda.kodaticket.Exceptions.TicketRuleViolationException;
+import com.koda.kodaticket.config.TicketProperties;
 import com.koda.kodaticket.entities.Ticket;
 import com.koda.kodaticket.entities.TicketPage;
+import com.koda.kodaticket.exceptions.InvalidOperationException;
+import com.koda.kodaticket.exceptions.TicketRuleViolationException;
 import com.koda.kodaticket.repositories.TicketRepository;
 
 import lombok.RequiredArgsConstructor;
@@ -17,20 +19,20 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class TicketService {
     private final TicketRepository repo;
-    private static final int MAX_PAGE_SIZE = 50;
-    private static final BigDecimal MIN_TICKET_PRICE = new BigDecimal("1000");
+    private final TicketProperties properties;
 
-    public Optional<Ticket> findById(long id){
-    if (id <= 0)
-        throw new IllegalArgumentException("ID must be greater than 0");
+    public Optional<Ticket> findById(long id) {
+        if (id <= 0)
+            throw new InvalidOperationException("ID must be greater than 0");
 
         return repo.findById(id);
     }
 
     public TicketPage findPage(long afterId, int size) {
-        if (afterId < 0) throw new IllegalArgumentException("cannot be negative");
-        if (size < 1 || size > MAX_PAGE_SIZE)
-            throw new IllegalArgumentException("Page size must be between 1 - 100");
+        if (afterId < 0)
+            throw new InvalidOperationException("cannot be negative");
+        if (size < 1 || size > properties.maxPageSize())
+            throw new InvalidOperationException("Page size must be between 1 - 100");
 
         List<Ticket> results = repo.findAfter(afterId, size + 1);
         boolean hasMore = results.size() > size;
@@ -47,8 +49,7 @@ public class TicketService {
     }
 
     public Optional<Ticket> update(
-        long id, String name, BigDecimal price, int stock
-    ){
+            long id, String name, BigDecimal price, int stock) {
         validateId(id);
         validatePrice(price);
         Ticket replacement = new Ticket(id, normalizeName(name), price, stock);
@@ -56,7 +57,7 @@ public class TicketService {
         return repo.update(replacement);
     }
 
-    public boolean deleteById(long id){
+    public boolean deleteById(long id) {
         validateId(id);
         return repo.deleteById(id);
     }
@@ -64,27 +65,16 @@ public class TicketService {
     // ===== HELPER ======
 
     private void validatePrice(BigDecimal price) {
-        if (price == null || price.compareTo(MIN_TICKET_PRICE) < 0)
-            throw new TicketRuleViolationException("Minimum ticket price is IDR 20000");
+        if (price == null || price.compareTo(properties.minPrice()) < 0)
+            throw new TicketRuleViolationException("Minimum ticket price is IDR 1000");
     }
 
-    private String normalizeName(String name){
+    private String normalizeName(String name) {
         return name == null ? null : name.strip();
     }
 
-    private void validateId(long id){
+    private void validateId(long id) {
         if (id <= 0)
-            throw new IllegalArgumentException("Ticket ID <= 0");
+            throw new InvalidOperationException("Ticket ID <= 0");
     }
-
-    // public Ticket create(Ticket ticket) {
-    //     if (ticket.id() <= 0)
-    //         throw new IllegalArgumentException("Ticket ID must be greater than 0");
-
-    //     boolean isInserted = repo.insertIfAbsent(ticket);
-    //     if (!isInserted)
-    //         throw new IllegalArgumentException("Ticket with ID" + ticket.id() + " has already exist");
-
-    //     return ticket;
-    // }
 }

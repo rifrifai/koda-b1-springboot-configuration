@@ -35,6 +35,11 @@ public class InMemoryTicketRepo implements TicketRepository {
         log.info("Ticket repository initialized with {} tickets", tickets.size());
     }
 
+    @PostConstruct
+    void initialize() {
+        log.info("Ticket repository initialized with {} tickets", tickets.size());
+    }
+
     @PreDestroy
     public void shutDown() {
         log.info("Ticket repository shutting down..");

@@ -1,4 +1,4 @@
-@host = http://localhost:9099
+@host = http://localhost:8099
 
 # ====== management.endpoints.web.exposure.include ======
 ### health
@@ -32,8 +32,8 @@ PUT {{host}}/api/v1/tickets/1
 Content-Type: application/json
 
 {
-    "name": "TEST 2",
-    "price": 5000,
+    "name": "Lengserkan Prabowo",
+    "price": 60000,
     "stock": 99
 }
 

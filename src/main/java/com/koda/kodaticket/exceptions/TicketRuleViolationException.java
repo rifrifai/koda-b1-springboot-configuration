@@ -1,4 +1,4 @@
-package com.koda.kodaticket.Exceptions;
+package com.koda.kodaticket.exceptions;
 
 public class TicketRuleViolationException extends RuntimeException {
     public TicketRuleViolationException(String message) {

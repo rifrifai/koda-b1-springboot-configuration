@@ -3,6 +3,7 @@ package com.koda.kodaticket.controllers;
 import java.net.URI;
 import java.util.Map;
 
+import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -19,9 +20,16 @@ import org.springframework.web.util.UriComponentsBuilder;
 import com.koda.kodaticket.DTOs.SaveTicketRequest;
 import com.koda.kodaticket.DTOs.TicketPageResponse;
 import com.koda.kodaticket.DTOs.TicketResponse;
-import com.koda.kodaticket.Exceptions.TicketRuleViolationException;
+import com.koda.kodaticket.exceptions.NotFoundException;
+import com.koda.kodaticket.exceptions.TicketRuleViolationException;
 import com.koda.kodaticket.services.TicketService;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
@@ -29,11 +37,26 @@ import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.PositiveOrZero;
 import lombok.RequiredArgsConstructor;
 
+@Tag(name = "Ticket", description = "Ticket Management API")
 @RestController
 @RequestMapping("/api/v1/tickets")
 @RequiredArgsConstructor
+
 public class TicketController {
     private final TicketService service;
+
+    @Operation(summary = "Get ticket by ID", description = "Info Ticket by ID")
+    @ApiResponses({
+        @ApiResponse(responseCode = "200", description = "Ticket found"),
+        @ApiResponse(responseCode = "400", description = "Invalid ticket ID", content = @Content(
+                mediaType = "application/problem+json",
+                schema = @Schema(implementation = ProblemDetail.class)
+            )),
+        @ApiResponse(responseCode = "404", description = "Ticket not found", content = @Content(
+                mediaType = "application/problem+json",
+                schema = @Schema(implementation = ProblemDetail.class)
+            ))
+    })
 
     @GetMapping("/{id}")
     public ResponseEntity<TicketResponse> findById(@PathVariable @Positive long id) {
@@ -48,10 +71,6 @@ public class TicketController {
             @RequestParam(name = "size", defaultValue = "10") @Min(1) @Max(50) int size) {
         var page = service.findPage(afterId, size);
         var response = TicketPageResponse.from(page);
-        // var response = service.findAll()
-        // .stream()
-        // .map(TicketResponse::from)
-        // .toList();
 
         return ResponseEntity.ok(response);
     }
@@ -79,32 +98,13 @@ public class TicketController {
     public ResponseEntity<Void> delete(
             @PathVariable("id") @Positive long id) {
         boolean deleted = service.deleteById(id);
-        return deleted ? ResponseEntity.noContent().build()
-                : ResponseEntity.notFound().build();
+        if (!deleted) throw new NotFoundException(id);
+        
+        return ResponseEntity.noContent().build();
     }
 
     @ExceptionHandler(TicketRuleViolationException.class)
     public ResponseEntity<Map<String, String>> handleBusinessRule(TicketRuleViolationException e) {
         return ResponseEntity.status(422).body(Map.of("message", e.getMessage()));
     }
-
-    // @PostMapping
-    // public ResponseEntity<TicketResponse> create(@Valid @RequestBody
-    // CreateTicketRequest request) {
-    // Ticket newTicket = new Ticket(request.id(), request.eventName(),
-    // request.price(), request.stock());
-
-    // try {
-    // Ticket created = service.create(newTicket);
-    // URI location = URI.create("/api/v1/tickets/" + created.id());
-
-    // return ResponseEntity
-    // .created(location)
-    // .body(TicketResponse.from(newTicket));
-
-    // } catch (IllegalStateException e) {
-    // return ResponseEntity.status(HttpStatus.CONFLICT).build();
-    // }
-    // }
-
 }
