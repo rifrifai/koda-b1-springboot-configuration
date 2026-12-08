@@ -1,17 +1,18 @@
-package com.koda.kodaticket.services;
+package com.koda.kodaticket.ticket.services;
 
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
+// import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 
-import com.koda.kodaticket.config.TicketProperties;
-import com.koda.kodaticket.entities.Ticket;
-import com.koda.kodaticket.entities.TicketPage;
-import com.koda.kodaticket.exceptions.InvalidOperationException;
-import com.koda.kodaticket.exceptions.TicketRuleViolationException;
-import com.koda.kodaticket.repositories.TicketRepository;
+import com.koda.kodaticket.ticket.config.TicketProperties;
+import com.koda.kodaticket.ticket.entities.Ticket;
+import com.koda.kodaticket.ticket.entities.TicketPage;
+import com.koda.kodaticket.ticket.exceptions.InvalidOperationException;
+import com.koda.kodaticket.ticket.exceptions.TicketRuleViolationException;
+import com.koda.kodaticket.ticket.repositories.TicketRepository;
 
 import lombok.RequiredArgsConstructor;
 
@@ -20,6 +21,12 @@ import lombok.RequiredArgsConstructor;
 public class TicketService {
     private final TicketRepository repo;
     private final TicketProperties properties;
+
+    // ====== Bean Resolution =======
+    // public TicketService(@Qualifier("demoTicketRepo") TicketRepository repo, TicketProperties properties) {
+    //     this.repo = repo;
+    //     this.properties = properties;
+    // }
 
     public Optional<Ticket> findById(long id) {
         if (id <= 0)

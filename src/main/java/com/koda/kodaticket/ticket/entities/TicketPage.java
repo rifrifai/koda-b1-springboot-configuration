@@ -1,4 +1,4 @@
-package com.koda.kodaticket.entities;
+package com.koda.kodaticket.ticket.entities;
 
 import java.util.List;
 

@@ -1,8 +1,8 @@
-package com.koda.kodaticket.DTOs;
+package com.koda.kodaticket.ticket.DTOs;
 
 import java.math.BigDecimal;
 
-import com.koda.kodaticket.entities.Ticket;
+import com.koda.kodaticket.ticket.entities.Ticket;
 
 public record TicketResponse (
     long id,

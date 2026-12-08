@@ -1,14 +1,11 @@
-package com.koda.kodaticket.repositories;
+package com.koda.kodaticket.ticket.repositories;
 
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
-import org.springframework.stereotype.Repository;
+import com.koda.kodaticket.ticket.entities.Ticket;
 
-import com.koda.kodaticket.entities.Ticket;
-
-@Repository
 public interface TicketRepository {
     List<Ticket> findAfter(long afterId, int limit);
     Optional<Ticket> findById(long id);

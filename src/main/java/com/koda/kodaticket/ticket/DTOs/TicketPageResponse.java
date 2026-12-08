@@ -1,8 +1,8 @@
-package com.koda.kodaticket.DTOs;
+package com.koda.kodaticket.ticket.DTOs;
 
 import java.util.List;
 
-import com.koda.kodaticket.entities.TicketPage;
+import com.koda.kodaticket.ticket.entities.TicketPage;
 
 public record TicketPageResponse(
     List<TicketResponse> items,

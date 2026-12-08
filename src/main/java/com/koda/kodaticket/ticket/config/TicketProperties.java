@@ -1,4 +1,4 @@
-package com.koda.kodaticket.config;
+package com.koda.kodaticket.ticket.config;
 
 import java.math.BigDecimal;
 

@@ -1,4 +1,4 @@
-package com.koda.kodaticket.repositories;
+package com.koda.kodaticket.ticket.repositories;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -11,14 +11,16 @@ import java.util.concurrent.atomic.AtomicLong;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Repository;
 
-import com.koda.kodaticket.entities.Ticket;
+import com.koda.kodaticket.ticket.entities.Ticket;
 
 import jakarta.annotation.PostConstruct;
 import jakarta.annotation.PreDestroy;
 
 @Repository
+@Primary
 public class InMemoryTicketRepo implements TicketRepository {
     private static final Logger log = LoggerFactory.getLogger(InMemoryTicketRepo.class);
 
@@ -58,7 +60,7 @@ public class InMemoryTicketRepo implements TicketRepository {
         return tickets.tailMap(afterId, false)
                 .values()
                 .stream()
-                .limit(5)
+                .limit(limit)
                 .toList();
     }
 

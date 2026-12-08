@@ -1,4 +1,4 @@
-package com.koda.kodaticket.controllers;
+package com.koda.kodaticket.ticket.controllers;
 
 import java.net.URI;
 import java.util.Map;
@@ -17,12 +17,12 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.util.UriComponentsBuilder;
 
-import com.koda.kodaticket.DTOs.SaveTicketRequest;
-import com.koda.kodaticket.DTOs.TicketPageResponse;
-import com.koda.kodaticket.DTOs.TicketResponse;
-import com.koda.kodaticket.exceptions.NotFoundException;
-import com.koda.kodaticket.exceptions.TicketRuleViolationException;
-import com.koda.kodaticket.services.TicketService;
+import com.koda.kodaticket.ticket.DTOs.SaveTicketRequest;
+import com.koda.kodaticket.ticket.DTOs.TicketPageResponse;
+import com.koda.kodaticket.ticket.DTOs.TicketResponse;
+import com.koda.kodaticket.ticket.exceptions.NotFoundException;
+import com.koda.kodaticket.ticket.exceptions.TicketRuleViolationException;
+import com.koda.kodaticket.ticket.services.TicketService;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
